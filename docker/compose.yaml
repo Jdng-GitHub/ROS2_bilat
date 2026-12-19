@@ -1,0 +1,32 @@
+name: ros2_bilat                                              # ensures creations of this compose file inherit "ros2_bilat" instead of "docker"
+                                                              
+services:                                                     
+  dev:                                                        # a name for this service, your choice
+    build: .                                                  # build from the Dockerfile in this folder
+    image: ros2_bilat                                         # and tag the result with this name
+
+    stdin_open: true                                          # -i equivalent
+    tty: true                                                 # -t equivalent
+
+
+
+    environment:                                              # All things to be added to env
+      - DISPLAY                                               # X11 DISPLAY var
+    
+
+
+    volumes:                                                  # All mounts for container
+      #Bind
+      - /tmp/.X11-unix:/tmp/.X11-unix                         # X11 from wsl to X11 on container
+      - ../src:/ws/src                                        # src from windows to ws/src on container
+      #Volume
+      - ws_build:/ws/build                                    # ws_build volume to ws/build on container
+      - ws_install:/ws/install                                # ws_install volume to ws/install on container
+      - ws_log:/ws/log                                        # ws_log volume to ws/log on container
+  
+
+
+volumes:
+  ws_build:
+  ws_install:
+  ws_log:
